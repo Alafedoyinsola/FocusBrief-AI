@@ -2,6 +2,8 @@
 
 **Turn your assigned Jira workload into a clear, actionable daily plan.**
 
+[![CI](https://github.com/Alafedoyinsola/FocusBrief-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Alafedoyinsola/FocusBrief-AI/actions/workflows/ci.yml)
+
 FocusBrief AI is an Atlassian Forge Global Page app for Jira that helps you understand your active assigned workload, identify urgent deadlines and blockers, and decide what to focus on next.
 
 Instead of manually reviewing multiple Jira issues, FocusBrief AI combines deterministic task prioritization, dependency analysis, recent activity signals, and optional Confluence documentation discovery in a single daily briefing.
@@ -103,11 +105,17 @@ npm install
 npm test
 ```
 
+Runs 53 `node:test` cases across three suites: the briefing engine (scoring, deadlines, blockers), the view helpers, and Confluence keyword extraction and ranking. CI runs `npm ci`, `npm test` and `npm run lint` on pushes and pull requests to `master`.
+
 ### Run lint checks
 
 ```bash
 npm run lint
 ```
+
+### Using your own Forge app
+
+`manifest.yml` contains the original app's `app.id`. If you forked the repo, run `forge register` first to create your own app and update the ID before deploying.
 
 ### Deploy to Development (Default)
 
@@ -148,6 +156,18 @@ npx @forge/cli deploy --environment production
 ```
 
 Deployment requires Atlassian authentication and app permissions.
+
+## Project Structure
+
+| Path | Role |
+|---|---|
+| `manifest.yml` | Forge modules, runtime and permission scopes |
+| `src/index.js` | Function handler entry point |
+| `src/resolvers/briefingEngine.js` | Deterministic prioritization, deadline and blocker analysis |
+| `src/resolvers/confluenceKnowledge.js` | Keyword extraction and read-only Confluence CQL search |
+| `src/resolvers/index.js` | Resolver that fetches Jira data as the user and builds the briefing |
+| `src/frontend/` | UI Kit components (overview, priorities, blocker radar, signals, Confluence knowledge) |
+| `tests/` | Unit tests |
 
 ## Project
 
